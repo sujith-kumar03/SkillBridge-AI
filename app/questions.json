@@ -1,0 +1,1221 @@
+{
+  "Python": [
+    [
+      "What is len([2, 2, 5])?",
+      "3",
+      "2",
+      "9",
+      "Length counts every item, including duplicates."
+    ],
+    [
+      "What does [n*n for n in range(5) if n%2] produce?",
+      "[1, 9]",
+      "[0, 4, 16]",
+      "[1, 3]",
+      "Only odd numbers pass the condition, then each is squared."
+    ],
+    [
+      "After a = [[0]] * 3 and a[0][0] = 7, what is sum(x[0] for x in a)?",
+      "21",
+      "7",
+      "0",
+      "List repetition shares the same inner list across all three positions."
+    ]
+  ],
+  "Statistics": [
+    [
+      "Which measure is least affected by a single extreme value?",
+      "Median",
+      "Mean",
+      "Range",
+      "The median depends on order and the middle position."
+    ],
+    [
+      "Two independent events each have probability 0.5. What is the probability of at least one?",
+      "0.75",
+      "0.5",
+      "0.25",
+      "Subtract the probability of neither, 0.25, from one."
+    ],
+    [
+      "A condition affects 1% of people. Sensitivity is 90% and the false positive rate is 9%. Roughly what share of positive tests are true positives?",
+      "9.2%",
+      "90%",
+      "50%",
+      "In 10,000 people expect 90 true positives and 891 false positives."
+    ]
+  ],
+  "NumPy": [
+    [
+      "What is the shape of a matrix with 3 rows and 4 columns?",
+      "(3, 4)",
+      "(4, 3)",
+      "(12,)",
+      "The first axis represents rows."
+    ],
+    [
+      "For a 3 by 4 array, what shape does sum(axis=0) return?",
+      "(4,)",
+      "(3,)",
+      "(3, 1)",
+      "Reducing rows leaves one sum per column."
+    ],
+    [
+      "What is the broadcast shape of (4, 1, 3) plus (2, 1)?",
+      "(4, 2, 3)",
+      "(4, 1, 3)",
+      "Incompatible shapes",
+      "Align trailing dimensions and expand singleton axes."
+    ]
+  ],
+  "Pandas": [
+    [
+      "Which method shows the first rows of a DataFrame?",
+      "head()",
+      "tail()",
+      "describe()",
+      "head returns the first five rows by default."
+    ],
+    [
+      "Which expression returns total sales per region?",
+      "df.groupby('region')['sales'].sum()",
+      "df['sales'].count()",
+      "df.groupby('sales')['region'].size()",
+      "Group by region before summing sales."
+    ],
+    [
+      "One key appears twice on the left and three times on the right. How many joined rows does this key produce in an inner merge?",
+      "6",
+      "3",
+      "5",
+      "Each matching pair produces one row."
+    ]
+  ],
+  "Data Preprocessing": [
+    [
+      "Which issue does median imputation address?",
+      "Missing numeric values",
+      "Duplicate column names",
+      "Unordered categories",
+      "The median supplies a typical numeric replacement."
+    ],
+    [
+      "How should a standard scaler handle validation data?",
+      "Use training mean and standard deviation",
+      "Fit again on validation data",
+      "Fit on both splits together",
+      "Training statistics keep validation independent."
+    ],
+    [
+      "A target encoder uses the average label per category. How do you reduce leakage into the training features?",
+      "Use out-of-fold encodings inside training",
+      "Use all labels before splitting",
+      "Include each row's own label in its encoding",
+      "Out-of-fold means exclude the row being encoded."
+    ]
+  ],
+  "Machine Learning": [
+    [
+      "Predicting a house price is usually which task?",
+      "Regression",
+      "Classification",
+      "Clustering",
+      "A price is a continuous numeric target."
+    ],
+    [
+      "Training accuracy is 99% and validation accuracy is 65% on comparable data. What is likely?",
+      "Overfitting",
+      "Underfitting both sets",
+      "Perfect generalization",
+      "The large gap suggests memorization of training patterns."
+    ],
+    [
+      "A classifier yields 30 true positives, 10 false positives and 20 false negatives. What is its F1 score?",
+      "0.67",
+      "0.75",
+      "0.60",
+      "F1 is 60 divided by 60 plus 10 plus 20."
+    ]
+  ],
+  "Scikit-learn": [
+    [
+      "Which estimator method learns from examples?",
+      "fit",
+      "predict",
+      "score",
+      "fit estimates model parameters."
+    ],
+    [
+      "How do you ensure scaling is refitted within each validation fold?",
+      "Cross-validate a Pipeline containing scaler and model",
+      "Scale all rows once before splitting",
+      "Scale the test set alone",
+      "A Pipeline fits transformations inside each fold."
+    ],
+    [
+      "Several visits belong to each patient. How should you estimate generalization to unseen patients?",
+      "GroupKFold grouped by patient",
+      "KFold shuffled by visit",
+      "Stratify visits only by outcome",
+      "Patient groups must stay entirely within a single fold."
+    ]
+  ],
+  "Deep Learning": [
+    [
+      "What connects consecutive dense layers through learned parameters?",
+      "Weights",
+      "Batch size",
+      "Epoch count",
+      "Dense layers learn connection weights and biases."
+    ],
+    [
+      "Which layer randomly disables activations during training to reduce overfitting?",
+      "Dropout",
+      "Flatten",
+      "Reshape",
+      "Dropout limits reliance on individual activations."
+    ],
+    [
+      "What is the output width for input width 32, kernel 5, stride 2, no padding and dilation 1?",
+      "14",
+      "16",
+      "15",
+      "Floor of (32 minus 5) divided by 2, plus 1, gives 14."
+    ]
+  ],
+  "TensorFlow": [
+    [
+      "Which TensorFlow object holds a trainable value that can change?",
+      "tf.Variable",
+      "tf.constant",
+      "tf.shape",
+      "A Variable supports assignment during optimization."
+    ],
+    [
+      "Which API records operations for automatic differentiation?",
+      "tf.GradientTape",
+      "tf.data.Dataset",
+      "tf.saved_model.load",
+      "GradientTape tracks operations for computing derivatives."
+    ],
+    [
+      "Your model outputs raw multiclass logits and labels are integer class IDs. Which loss configuration fits?",
+      "SparseCategoricalCrossentropy with from_logits=True",
+      "CategoricalCrossentropy with one-hot labels still required",
+      "SparseCategoricalCrossentropy with from_logits=False",
+      "Sparse loss accepts IDs and the logits flag handles raw scores."
+    ]
+  ],
+  "FastAPI": [
+    [
+      "Which decorator defines a GET endpoint on app?",
+      "@app.get",
+      "@app.post",
+      "@app.delete",
+      "GET retrieves a resource."
+    ],
+    [
+      "Which FastAPI feature injects a reusable database provider into a route?",
+      "Depends",
+      "Response",
+      "Query",
+      "Depends resolves a dependency before invoking the handler."
+    ],
+    [
+      "An async endpoint calls a slow blocking SDK with no async equivalent. How can it avoid blocking the event loop?",
+      "Run the blocking call in a thread pool",
+      "Mark the caller async again",
+      "Call it directly inside a coroutine",
+      "A worker thread keeps synchronous I/O off the event loop."
+    ]
+  ],
+  "SQL": [
+    [
+      "Which clause filters rows before grouping?",
+      "WHERE",
+      "HAVING",
+      "ORDER BY",
+      "WHERE filters input rows."
+    ],
+    [
+      "Which join retains every left row even without a match?",
+      "LEFT JOIN",
+      "INNER JOIN",
+      "CROSS JOIN with an empty right table",
+      "Unmatched left rows receive NULL right columns."
+    ],
+    [
+      "A table has values 2, 2 and NULL in x. What are COUNT(*), COUNT(x), COUNT(DISTINCT x)?",
+      "3, 2, 1",
+      "3, 3, 2",
+      "2, 2, 1",
+      "Only COUNT(*) includes the NULL row. DISTINCT also removes repeats."
+    ]
+  ],
+  "Data Visualization": [
+    [
+      "Which chart shows a trend over months most directly?",
+      "Line chart",
+      "Pie chart",
+      "Treemap",
+      "A time axis makes direction and change easy to follow."
+    ],
+    [
+      "How should you compare incident frequency across unequal populations?",
+      "Plot incidents per 1,000 people",
+      "Plot only raw totals",
+      "Sort populations alphabetically",
+      "A common denominator makes rates comparable."
+    ],
+    [
+      "A trend reverses when data is split by customer segment. Which visual best investigates changing group composition?",
+      "Segment trend panels with segment sizes",
+      "One aggregated trend line",
+      "A pie chart for the final month",
+      "Group-specific trends and changing weights can reveal a reversal hidden by aggregation."
+    ]
+  ],
+  "Experiment Design": [
+    [
+      "What is the role of a control group?",
+      "Provide a comparison baseline",
+      "Guarantee success",
+      "Remove all variability",
+      "A baseline helps estimate what would happen without treatment."
+    ],
+    [
+      "How should you assign users in a basic A/B test to reduce selection bias?",
+      "Random allocation",
+      "Let users choose",
+      "Assign by signup month",
+      "Randomization balances confounders in expectation."
+    ],
+    [
+      "Users on the same team influence each other. Which design limits spillover between variants?",
+      "Randomize teams and account for clustering",
+      "Randomize every page view",
+      "Treat all clicks as independent users",
+      "Team-level allocation contains interference and requires cluster-aware analysis."
+    ]
+  ],
+  "Excel": [
+    [
+      "Which formula totals cells A1 through A5?",
+      "=SUM(A1:A5)",
+      "=COUNT(A1:A5)",
+      "=AVERAGE(A1:A5)",
+      "SUM adds the numeric values in the range."
+    ],
+    [
+      "Which reference keeps both the column and row fixed when copied?",
+      "$B$2",
+      "B$2",
+      "$B2",
+      "A dollar sign fixes each coordinate."
+    ],
+    [
+      "Copy =$A2*B$1 from B2 to D5. What does it become?",
+      "=$A5*D$1",
+      "=$C5*D$4",
+      "=$A2*B$1",
+      "The relative row moves by three and the relative column by two."
+    ]
+  ],
+  "Power BI": [
+    [
+      "What lets a report viewer filter a page interactively?",
+      "Slicer",
+      "Text box",
+      "Theme",
+      "A slicer applies viewer selections as filters."
+    ],
+    [
+      "Which tool cleans and reshapes data before loading a model?",
+      "Power Query",
+      "Bookmarks",
+      "Selection pane",
+      "Power Query applies transformations during data preparation."
+    ],
+    [
+      "Sales has order and ship dates. The order relationship is active. How should a shipping measure use the inactive ship relationship?",
+      "CALCULATE with USERELATIONSHIP on ship date",
+      "Delete all date filters",
+      "Add both date columns together",
+      "USERELATIONSHIP changes the relationship used during that calculation."
+    ]
+  ],
+  "DAX": [
+    [
+      "Which DAX function totals a numeric column?",
+      "SUM",
+      "COUNTROWS",
+      "DISTINCTCOUNT",
+      "SUM aggregates numerical values."
+    ],
+    [
+      "Which function evaluates an expression in modified filter context?",
+      "CALCULATE",
+      "FORMAT",
+      "CONCATENATE",
+      "CALCULATE changes filter context."
+    ],
+    [
+      "Quantity and unit price vary per row. Which measure calculates total revenue correctly?",
+      "SUMX(Sales, Sales[Qty]*Sales[Price])",
+      "SUM(Sales[Qty])*SUM(Sales[Price])",
+      "AVERAGE(Sales[Qty])*SUM(Sales[Price])",
+      "SUMX multiplies within each row before adding the results."
+    ]
+  ],
+  "Storytelling": [
+    [
+      "What belongs in a decision-focused chart title?",
+      "The main finding",
+      "The workbook filename",
+      "Every formula used",
+      "A finding helps readers interpret the evidence."
+    ],
+    [
+      "Conversion rises from 2% to 3%. What reports both changes correctly?",
+      "Up 1 percentage point or 50% relative",
+      "Up 1% relative",
+      "Up 50 percentage points",
+      "The absolute difference is one point and one divided by two equals 50%."
+    ],
+    [
+      "Sales grew after a campaign while prices also fell. What conclusion is supported?",
+      "Sales rose but the campaign effect is uncertain",
+      "The campaign caused all growth",
+      "Lower prices had no effect",
+      "Concurrent changes prevent isolating the campaign effect without a comparison."
+    ]
+  ],
+  "Git": [
+    [
+      "Which command shows changed and staged files?",
+      "git status",
+      "git branch",
+      "git tag",
+      "Status summarizes the working tree and index."
+    ],
+    [
+      "Which command brings remote references up to date without merging into the current branch?",
+      "git fetch",
+      "git merge",
+      "git commit",
+      "Fetch updates remote tracking references separately."
+    ],
+    [
+      "Which approach undoes a published ordinary commit while preserving shared history?",
+      "git revert the commit",
+      "Rebase the shared branch and force push",
+      "Reset the branch to its parent and force push",
+      "Revert records an inverse change as a new commit."
+    ]
+  ],
+  "Data Structures": [
+    [
+      "Which structure follows first in, first out?",
+      "Queue",
+      "Stack",
+      "Set",
+      "Queues remove the earliest inserted item first."
+    ],
+    [
+      "What is binary search time on a sorted random-access array?",
+      "O(log n)",
+      "O(n squared)",
+      "O(n log n)",
+      "Each comparison roughly halves the remaining range."
+    ],
+    [
+      "Which pair supports average constant-time lookup and recency updates in an LRU cache?",
+      "Hash map and doubly linked list",
+      "Sorted array and binary search",
+      "Queue with linear search",
+      "The map locates a node and the list moves it without a scan."
+    ]
+  ],
+  "REST APIs": [
+    [
+      "Which HTTP status usually indicates a newly created resource?",
+      "201",
+      "404",
+      "500",
+      "201 means Created."
+    ],
+    [
+      "Which operation should be idempotent when replacing a known resource?",
+      "PUT to its stable URL",
+      "POST to create a new item each time",
+      "POST to append a new event",
+      "Repeated identical replacements leave the same intended state."
+    ],
+    [
+      "Two clients edit the same resource. Which approach prevents silently overwriting newer changes?",
+      "Use If-Match with an ETag and reject stale writes",
+      "Accept the last arriving update always",
+      "Enable response compression",
+      "A precondition makes the write conditional on the version read."
+    ]
+  ],
+  "PostgreSQL": [
+    [
+      "Which constraint uniquely identifies a row and excludes NULL?",
+      "PRIMARY KEY",
+      "DEFAULT",
+      "CHECK (true)",
+      "Primary keys enforce uniqueness and non-null values."
+    ],
+    [
+      "Which clause returns new row IDs directly from an INSERT?",
+      "RETURNING id",
+      "GROUP BY id",
+      "ORDER BY id",
+      "RETURNING exposes values from affected rows."
+    ],
+    [
+      "A frequent query filters by tenant_id and sorts by created_at DESC with LIMIT 10. Which index best supports both?",
+      "B-tree on (tenant_id, created_at DESC)",
+      "Index on description only",
+      "Hash index on created_at",
+      "Equality on the leading column lets the index scan the tenant in time order."
+    ]
+  ],
+  "Pytest": [
+    [
+      "Which filename matches default pytest discovery?",
+      "test_orders.py",
+      "orders_checks.py",
+      "verify.orders",
+      "The test_ prefix is recognized by default."
+    ],
+    [
+      "Which decorator runs a test with multiple input sets?",
+      "@pytest.mark.parametrize",
+      "@pytest.fixture alone",
+      "@pytest.mark.skip",
+      "Parametrization creates a test case per set."
+    ],
+    [
+      "A function-scoped fixture yields an open resource. When does its post-yield cleanup run if the test assertion fails?",
+      "During teardown after that test",
+      "Only when every test passes",
+      "Before the test starts",
+      "A successfully yielded fixture is torn down even on assertion failure."
+    ]
+  ],
+  "Docker": [
+    [
+      "What is a running instance of an image called?",
+      "Container",
+      "Layer",
+      "Registry",
+      "An image supplies the template for a container."
+    ],
+    [
+      "What keeps database data available after replacing a container?",
+      "A persistent volume",
+      "The container writable layer alone",
+      "An image tag",
+      "A volume has a lifecycle separate from the container."
+    ],
+    [
+      "Why copy dependency manifests and install packages before copying frequently changing source files?",
+      "Reuse cached dependency layers after code edits",
+      "Make source changes invalidate all prior layers",
+      "Eliminate runtime dependencies",
+      "Later file changes need not invalidate earlier dependency steps."
+    ]
+  ],
+  "CI/CD": [
+    [
+      "What is a common continuous integration task?",
+      "Run tests on commits",
+      "Manually rename releases",
+      "Archive meeting notes",
+      "Automated tests give early feedback on integration."
+    ],
+    [
+      "What should happen when a required build check fails?",
+      "Block promotion of that build",
+      "Publish it automatically",
+      "Hide the failure in logs",
+      "Required checks act as release gates."
+    ],
+    [
+      "Staging passed but production rebuilt different dependencies. What prevents this mismatch?",
+      "Promote the same immutable tested artifact",
+      "Rebuild each environment from latest packages",
+      "Retag unrelated builds with the same name",
+      "A single artifact keeps deployed bytes consistent."
+    ]
+  ],
+  "HTML": [
+    [
+      "Which element represents the main navigation links?",
+      "nav",
+      "aside",
+      "footer",
+      "The nav landmark identifies navigation."
+    ],
+    [
+      "How do you associate a separate label with an input?",
+      "Match label for to input id",
+      "Match their CSS classes",
+      "Give both the same placeholder",
+      "The for attribute references the input ID."
+    ],
+    [
+      "A button inside a form should open a preview without submitting. Which markup prevents implicit submission?",
+      "button type=\"button\"",
+      "button with no type",
+      "button type=\"submit\"",
+      "A regular button inside a form defaults to submit unless its type is specified."
+    ]
+  ],
+  "CSS": [
+    [
+      "Which property changes text color?",
+      "color",
+      "background-color",
+      "font-style",
+      "The color property sets the foreground."
+    ],
+    [
+      "A flex row needs equal spacing between items with no outer gaps. Which rule works?",
+      "justify-content: space-between",
+      "align-items: center",
+      "justify-content: space-around",
+      "Space-between distributes free space between adjacent items."
+    ],
+    [
+      "A content-box has width 200px, padding 12px and border 3px on each side. What is its outer width without margins?",
+      "230px",
+      "215px",
+      "200px",
+      "Both sides contribute 15px each."
+    ]
+  ],
+  "JavaScript": [
+    [
+      "What does [1, 2, 3].length return?",
+      "3",
+      "2",
+      "4",
+      "Length counts the three entries."
+    ],
+    [
+      "What is [1, 2, 3].map(x => x * 2)[1]?",
+      "4",
+      "2",
+      "6",
+      "Map produces 2, 4, 6 and index 1 selects the second item."
+    ],
+    [
+      "A script logs A, schedules a zero-delay timer for B, schedules a resolved Promise callback for C, then logs D. What is the order?",
+      "A D C B",
+      "A B C D",
+      "A D B C",
+      "Synchronous code finishes before promise microtasks, which precede the next timer task."
+    ]
+  ],
+  "TypeScript": [
+    [
+      "Which type describes true and false?",
+      "boolean",
+      "string",
+      "number",
+      "Boolean represents logical values."
+    ],
+    [
+      "Which type is a safer starting point for unvalidated JSON because it requires narrowing before property access?",
+      "unknown",
+      "any",
+      "never",
+      "Unknown forces a type check before direct use."
+    ],
+    [
+      "A union has a literal kind field on each variant. How can a switch enforce exhaustive handling at compile time?",
+      "Assign the unhandled value to never in default",
+      "Cast every case to any",
+      "Use an empty default block",
+      "After all variants are handled the remaining type is never."
+    ]
+  ],
+  "React": [
+    [
+      "Which hook stores local component state?",
+      "useState",
+      "useRef for automatic rendering",
+      "useContext alone",
+      "Updating state schedules a render."
+    ],
+    [
+      "What makes a good key for a reorderable list?",
+      "A stable record ID",
+      "A random number each render",
+      "The current array position",
+      "Stable keys preserve identity when positions change."
+    ],
+    [
+      "A click handler calls setN(n+1) three times with n equal to 0 in one render. What value results after batching?",
+      "1",
+      "3",
+      "0",
+      "Each call requests replacement with the same value 1. Functional updates would accumulate."
+    ]
+  ],
+  "Node.js": [
+    [
+      "Which runtime executes JavaScript outside the browser?",
+      "Node.js",
+      "HTML",
+      "CSS",
+      "Node provides a server-side JavaScript runtime."
+    ],
+    [
+      "Which API reads a file asynchronously with promises?",
+      "readFile from node:fs/promises",
+      "readFileSync from node:fs",
+      "JSON.parse",
+      "The promises API completes asynchronously."
+    ],
+    [
+      "A CPU-heavy calculation stalls unrelated requests. What helps keep the event loop responsive?",
+      "Offload the calculation to worker threads",
+      "Wrap the synchronous loop in Promise.resolve",
+      "Increase the HTTP timeout",
+      "Workers execute CPU work on other threads."
+    ]
+  ],
+  "Linux": [
+    [
+      "Which command prints the current working directory?",
+      "pwd",
+      "ls",
+      "whoami",
+      "pwd displays the working directory."
+    ],
+    [
+      "Which command counts newline characters in a file?",
+      "wc -l notes.txt",
+      "wc -c notes.txt",
+      "head notes.txt",
+      "The -l option counts newlines."
+    ],
+    [
+      "Why can disk space remain occupied after a large log is removed?",
+      "A process still has the file open",
+      "The filename was too long",
+      "The directory listing is sorted",
+      "An unlinked file can retain storage until the last open descriptor closes."
+    ]
+  ],
+  "Networking": [
+    [
+      "Which service resolves hostnames to IP addresses?",
+      "DNS",
+      "NTP",
+      "SMTP",
+      "DNS provides address records for hostnames."
+    ],
+    [
+      "Which layer commonly routes packets between IP networks?",
+      "Network layer",
+      "Application layer",
+      "Physical layer",
+      "Routers forward packets using network layer addresses."
+    ],
+    [
+      "An IPv4 subnet uses a /27 prefix. How many conventional usable host addresses remain after network and broadcast?",
+      "30",
+      "32",
+      "62",
+      "Five host bits give 32 addresses, leaving 30 after two reservations."
+    ]
+  ],
+  "AWS": [
+    [
+      "Which service provides object storage?",
+      "Amazon S3",
+      "Amazon EC2",
+      "Amazon SQS",
+      "S3 stores objects inside buckets."
+    ],
+    [
+      "Which design helps a web service tolerate one Availability Zone becoming unavailable?",
+      "Place instances in multiple zones behind a load balancer",
+      "Use one larger instance",
+      "Place every instance in one zone",
+      "Independent zones reduce exposure to a single zone outage."
+    ],
+    [
+      "A queue can deliver an order event more than once. How should a worker prevent duplicate charges?",
+      "Use a stable order-based idempotency key for charges",
+      "Use a new random charge ID for every retry",
+      "Assume messages arrive exactly once",
+      "A stable key lets the payment service recognize retries."
+    ]
+  ],
+  "IAM": [
+    [
+      "What does least privilege mean?",
+      "Grant only access needed for assigned work",
+      "Give everyone administrator rights",
+      "Keep permissions forever",
+      "Minimum permissions limit unnecessary access."
+    ],
+    [
+      "Which identity model suits a temporary project team?",
+      "Time-limited role membership",
+      "One shared permanent account",
+      "Individual permanent admin rights",
+      "Roles can grant the required access for a bounded period."
+    ],
+    [
+      "An AWS request matches both an explicit Deny and an Allow. Which decision wins?",
+      "Explicit Deny",
+      "Most recently added statement",
+      "Allow",
+      "An applicable explicit deny overrides an allow."
+    ]
+  ],
+  "Terraform": [
+    [
+      "What does Terraform plan normally show?",
+      "Proposed infrastructure changes",
+      "A billing invoice",
+      "Application runtime logs",
+      "Plan compares desired configuration with current state."
+    ],
+    [
+      "Why keep shared state with locking enabled?",
+      "Prevent concurrent writes to the same state",
+      "Make every operation read-only",
+      "Automatically lower resource costs",
+      "Locking serializes operations that can change state."
+    ],
+    [
+      "An existing resource is renamed in configuration only. How can you preserve its identity in state?",
+      "Declare a moved block from old address to new",
+      "Delete the state entry and apply immediately",
+      "Change the provider region",
+      "A moved block maps the existing object to its new address."
+    ]
+  ],
+  "Monitoring": [
+    [
+      "Which metric measures how long a request takes?",
+      "Latency",
+      "Throughput",
+      "Uptime",
+      "Latency is elapsed request time."
+    ],
+    [
+      "Why might p95 latency rise while median latency stays stable?",
+      "A slower tail affects a minority of requests",
+      "All requests must be equally slow",
+      "No response times changed",
+      "High percentiles capture slow requests that the median can hide."
+    ],
+    [
+      "A 30-day service goal is 99.9% uptime. What is the approximate downtime budget?",
+      "43.2 minutes",
+      "4.32 minutes",
+      "432 minutes",
+      "Multiply 43,200 minutes by 0.001."
+    ]
+  ],
+  "Data Modeling": [
+    [
+      "What defines the grain of a table?",
+      "What one row represents",
+      "The number of indexes",
+      "The database version",
+      "Grain describes the unit represented by each record."
+    ],
+    [
+      "How do you model many students enrolled in many courses?",
+      "Enrollment table with student and course keys",
+      "One course column on each student",
+      "One student column on each course",
+      "A junction table stores one association per enrollment."
+    ],
+    [
+      "A sale has three line items. How should you avoid tripling order-level shipping cost in line reports?",
+      "Allocate shipping once across lines or aggregate at order grain",
+      "Repeat full shipping on every line and sum",
+      "Multiply shipping by the line count",
+      "An order-level measure must be counted once per order."
+    ]
+  ],
+  "ETL": [
+    [
+      "What does the T in ETL mean?",
+      "Transform",
+      "Track",
+      "Transfer",
+      "Transformation cleans or reshapes the extracted data."
+    ],
+    [
+      "Which check helps verify a load preserved invoice totals?",
+      "Reconcile sums before and after loading",
+      "Compare filenames only",
+      "Check the load start time",
+      "A control total detects missing or duplicated amounts."
+    ],
+    [
+      "Rows can arrive late with earlier timestamps. What reduces missed records in an incremental load?",
+      "Overlap the extraction window and upsert by stable key",
+      "Always use a strict maximum event-time cutoff",
+      "Append every previous record on each run",
+      "Overlap captures late arrivals and upserts avoid duplicating repeated rows."
+    ]
+  ],
+  "Airflow": [
+    [
+      "What does a DAG describe in Airflow?",
+      "Tasks and directed dependencies",
+      "The contents of a database table",
+      "Server memory capacity",
+      "A DAG defines the workflow and task order."
+    ],
+    [
+      "Task B needs successful output from A. With default trigger rules, what dependency fits?",
+      "A upstream of B",
+      "B upstream of A",
+      "No dependency",
+      "B waits for successful completion of its upstream task."
+    ],
+    [
+      "A backfill must reproduce monthly partitions. Which time should determine the source window?",
+      "The scheduled data interval",
+      "The worker's current wall clock",
+      "The latest file creation time",
+      "The data interval stays consistent when rerunning historical periods."
+    ]
+  ],
+  "Spark": [
+    [
+      "What is a Spark DataFrame?",
+      "Distributed data organized into named columns",
+      "A single chart image",
+      "A scheduler configuration",
+      "DataFrames represent structured distributed data."
+    ],
+    [
+      "Which operation triggers evaluation of a lazy Spark DataFrame?",
+      "count()",
+      "select() alone",
+      "filter() alone",
+      "Count requests a result while select and filter build a plan."
+    ],
+    [
+      "A very large table joins a tiny lookup table that fits in each executor. What often avoids a large shuffle?",
+      "Broadcast the small lookup",
+      "Collect the large table to the driver",
+      "Repartition both to one partition",
+      "Broadcasting sends the lookup to executors for local matches."
+    ]
+  ],
+  "Data Warehousing": [
+    [
+      "What does a fact table typically store?",
+      "Measurable events",
+      "Dashboard colors",
+      "User interface preferences",
+      "Facts represent events such as sales with measures."
+    ],
+    [
+      "Which design uses a central fact table linked directly to dimensions?",
+      "Star schema",
+      "Single flat file",
+      "Linked list",
+      "Dimensions surround the fact table in a star."
+    ],
+    [
+      "Customer region changes must preserve historical reporting. Which dimension approach fits?",
+      "Type 2 with effective dates and new row versions",
+      "Overwrite every previous region",
+      "Remove region from history",
+      "Type 2 preserves the dimension version applicable at each event date."
+    ]
+  ],
+  "Windows": [
+    [
+      "Which built-in tool displays running processes and resource use?",
+      "Task Manager",
+      "Notepad",
+      "Paint",
+      "Task Manager shows process activity."
+    ],
+    [
+      "Where can you review Windows application and system events?",
+      "Event Viewer",
+      "Disk Cleanup",
+      "Display Settings",
+      "Event Viewer organizes records into logs."
+    ],
+    [
+      "Two Windows computers display the same event at different local times. What should you compare before ordering events?",
+      "UTC timestamps and clock synchronization",
+      "Alphabetical computer names",
+      "Window display language",
+      "Time zones and clock drift can distort a timeline."
+    ]
+  ],
+  "Security Fundamentals": [
+    [
+      "Which principle concerns preventing unauthorized disclosure?",
+      "Confidentiality",
+      "Availability",
+      "Portability",
+      "Confidentiality limits who can read information."
+    ],
+    [
+      "Which property is most directly affected by an unauthorized change to a record?",
+      "Integrity",
+      "Availability",
+      "Scalability",
+      "Integrity concerns trustworthy and accurate data."
+    ],
+    [
+      "Backups run every 24 hours but a team can lose at most four hours of work. Which objective is at risk?",
+      "Recovery point objective",
+      "Recovery time objective alone",
+      "Response latency target",
+      "Recovery point measures how much recent data can be lost."
+    ]
+  ],
+  "Log Analysis": [
+    [
+      "Which field usually records when an event occurred?",
+      "Timestamp",
+      "Severity label",
+      "Application name",
+      "A timestamp records the event time."
+    ],
+    [
+      "Which measure counts different accounts in a set of sign-in records?",
+      "Distinct account IDs",
+      "Total event count",
+      "Maximum event duration",
+      "Distinct IDs count each account once."
+    ],
+    [
+      "A collector retries batches. Event totals double while unique event IDs remain stable. What should you check first?",
+      "Duplicate ingestion during retries",
+      "A sudden doubling of unique users",
+      "A change in log font",
+      "Identical IDs suggest the same events were processed multiple times."
+    ]
+  ],
+  "SIEM": [
+    [
+      "What is a core purpose of a SIEM?",
+      "Combine and analyze security events",
+      "Design application screens",
+      "Allocate physical storage blocks",
+      "Centralized event data supports investigation."
+    ],
+    [
+      "Why normalize records from different sources?",
+      "Map equivalent fields to common names",
+      "Remove every timestamp",
+      "Convert events into screenshots",
+      "A common schema lets analysts compare fields consistently."
+    ],
+    [
+      "A correlation report misses delayed records despite correct event times. Which adjustment addresses the delay?",
+      "Allow late arrivals and deduplicate overlapping results",
+      "Discard all late events",
+      "Shorten the processing window further",
+      "A late-arrival allowance handles delays between event and ingestion time."
+    ]
+  ],
+  "Incident Response": [
+    [
+      "What should an incident timeline record?",
+      "Observed events, times and actions",
+      "Only the final conclusion",
+      "Unrelated project costs",
+      "A timeline preserves the order of events and decisions."
+    ],
+    [
+      "What belongs in a shift handoff during an incident?",
+      "Known impact, actions taken and open tasks",
+      "Only the incident number",
+      "Unverified conclusions as facts",
+      "A handoff should let the next team continue safely."
+    ],
+    [
+      "Two teams report conflicting recovery times. What makes the final report defensible?",
+      "Reconcile timestamped evidence and distinguish partial from full recovery",
+      "Average both times without context",
+      "Use the earlier time automatically",
+      "Different milestones may explain both accounts and need supporting evidence."
+    ]
+  ],
+  "Risk Assessment": [
+    [
+      "Which pair commonly informs risk priority?",
+      "Likelihood and impact",
+      "Color and font size",
+      "File size and page count",
+      "Risk considers both chance and consequence."
+    ],
+    [
+      "What is residual risk?",
+      "Risk remaining after controls",
+      "Risk before controls",
+      "The total cost of controls",
+      "Controls reduce exposure but may leave some risk."
+    ],
+    [
+      "A loss of ₹200,000 has a 5% annual probability. A control cuts it to 2%. What is the expected annual loss reduction?",
+      "₹6,000",
+      "₹10,000",
+      "₹4,000",
+      "The three percentage point reduction times ₹200,000 equals ₹6,000."
+    ]
+  ],
+  "Reporting": [
+    [
+      "What helps readers interpret a metric correctly?",
+      "Units and reporting period",
+      "A decorative background",
+      "A longer filename",
+      "Units and dates define the scope of a number."
+    ],
+    [
+      "A report uses preliminary figures. How should they be presented?",
+      "Label them provisional with a refresh date",
+      "Present them as audited",
+      "Hide the reporting date",
+      "Readers need to know how current and complete the data is."
+    ],
+    [
+      "Two reports disagree on active customers. What should be reconciled before choosing a figure?",
+      "Definition, date cutoff and deduplication rules",
+      "Color palette and logo",
+      "Number of pages",
+      "Different inclusion rules can produce valid but incomparable counts."
+    ]
+  ],
+  "Communication": [
+    [
+      "What confirms shared understanding after a discussion?",
+      "Summarize decisions and ask for confirmation",
+      "End without a recap",
+      "Repeat unexplained acronyms",
+      "A recap invites corrections while context is fresh."
+    ],
+    [
+      "An executive has two minutes for an update. What should come first?",
+      "The decision needed and its impact",
+      "Every raw data row",
+      "The full meeting transcript",
+      "A decision-first summary makes the limited time useful."
+    ],
+    [
+      "Two teams agree on a deadline but define completion differently. What should you do first?",
+      "Document shared acceptance criteria and confirm ownership",
+      "Send the deadline again",
+      "Assume both teams mean the same thing",
+      "A shared definition makes the deadline meaningful."
+    ]
+  ],
+  "Requirements Gathering": [
+    [
+      "Which is a measurable requirement?",
+      "Search returns results within two seconds in the agreed test",
+      "Search feels fast",
+      "Search looks modern",
+      "A time limit under specified conditions can be tested."
+    ],
+    [
+      "Stakeholders disagree on an approval flow. What should an analyst capture first?",
+      "Scenarios, exceptions and decision owners",
+      "Only the loudest opinion",
+      "A final design without validation",
+      "The underlying needs and constraints help resolve disagreement."
+    ],
+    [
+      "A change affects several requirements and tests. What helps identify affected deliverables?",
+      "A traceability matrix linking needs, features and tests",
+      "A list of meeting attendees",
+      "The original budget alone",
+      "Linked artifacts let an analyst follow the impact of a change."
+    ]
+  ],
+  "Process Mapping": [
+    [
+      "What does a decision diamond generally represent?",
+      "A branching condition",
+      "A fixed delay",
+      "A document title",
+      "A decision routes work based on an outcome."
+    ],
+    [
+      "What do swimlanes make visible?",
+      "Responsibility and handoffs",
+      "Database storage size",
+      "Chart resolution",
+      "Lanes show who performs each activity."
+    ],
+    [
+      "Three sequential stages process 20, 12 and 18 requests per hour. What is maximum steady throughput without rework?",
+      "12 per hour",
+      "18 per hour",
+      "50 per hour",
+      "The slowest stage limits overall throughput."
+    ]
+  ],
+  "User Stories": [
+    [
+      "What should a user story identify?",
+      "User, goal and benefit",
+      "Only the database schema",
+      "Only the sprint number",
+      "A story describes who needs what and why."
+    ],
+    [
+      "Which criterion makes a reset request testable?",
+      "A valid request sends one reset email within 60 seconds",
+      "The reset should feel smooth",
+      "The feature should be nice",
+      "A specific observable result can be verified."
+    ],
+    [
+      "A large story spans search, checkout and reporting. Which split delivers independent user value?",
+      "Deliver searchable products first, then checkout, then reporting",
+      "Complete every database table before any usable flow",
+      "Split only by programming language",
+      "Vertical slices deliver usable outcomes independently."
+    ]
+  ],
+  "Agile": [
+    [
+      "What is a retrospective intended to improve?",
+      "How the team works",
+      "The customer billing address",
+      "The product logo alone",
+      "The team reflects on its process and agrees improvements."
+    ],
+    [
+      "What is a product backlog?",
+      "An ordered collection of potential product work",
+      "A fixed attendance register",
+      "Only completed tasks",
+      "The backlog captures and orders future work."
+    ],
+    [
+      "A Scrum sprint goal is at risk because of a new request. What should developers and the product owner do?",
+      "Renegotiate scope while protecting the sprint goal",
+      "Add the work silently and abandon testing",
+      "Replace the sprint goal without discussion",
+      "Scope can be clarified and negotiated as more is learned."
+    ]
+  ]
+}
